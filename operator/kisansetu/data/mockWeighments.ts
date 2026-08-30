@@ -1,0 +1,40 @@
+import { WeighmentRecord } from '../types/officerTypes';
+
+export const mockWeighmentRecords: WeighmentRecord[] = [
+  {
+    id: 'W-021',
+    tokenNumber: 'K-021',
+    farmerName: 'Suresh Patil',
+    produceName: 'Wheat',
+    grossWeightKg: 142.0,
+    tareWeightKg: 8.0,
+    netWeightKg: 134.0,
+    unit: 'kg',
+    recordedBy: 'Ramesh Patil',
+    timestamp: '11:20 AM',
+  },
+  {
+    id: 'W-022',
+    tokenNumber: 'K-022',
+    farmerName: 'Anita More',
+    produceName: 'Onion',
+    grossWeightKg: 95.5,
+    tareWeightKg: 6.5,
+    netWeightKg: 89.0,
+    unit: 'kg',
+    recordedBy: 'Ramesh Patil',
+    timestamp: '11:31 AM',
+  },
+  {
+    id: 'W-023',
+    tokenNumber: 'K-023',
+    farmerName: 'Ramesh Patil',
+    produceName: 'Wheat',
+    grossWeightKg: 185.5,
+    tareWeightKg: 9.0,
+    netWeightKg: 176.5,
+    unit: 'kg',
+    recordedBy: 'Ramesh Patil',
+    timestamp: '11:42 AM',
+  },
+];
