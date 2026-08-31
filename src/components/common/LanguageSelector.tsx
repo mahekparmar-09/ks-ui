@@ -7,6 +7,7 @@ import type { Language } from "@/i18n/types";
 
 const OPTIONS: { code: Language; label: string }[] = [
   { code: "hi", label: "हिन्दी" },
+  { code: "mr", label: "मराठी" },
   { code: "en", label: "English" },
 ];
 

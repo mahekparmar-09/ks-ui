@@ -9,20 +9,24 @@ import type { Centre, ProduceItem, QuantityUnit } from "@/types/booking";
 interface ProduceSelectorProps {
   centre: Centre | null;
   selectedProduce: ProduceItem | null;
+  customProduceName?: string;
   quantity: string;
   unit: QuantityUnit;
   quantityError?: string;
   onSelectProduce: (produce: ProduceItem) => void;
+  onCustomProduceNameChange: (name: string) => void;
   onQuantityChange: (quantity: string) => void;
   onUnitChange: (unit: QuantityUnit) => void;
 }
 
 export default function ProduceSelector({
   selectedProduce,
+  customProduceName = "",
   quantity,
   unit,
   quantityError,
   onSelectProduce,
+  onCustomProduceNameChange,
   onQuantityChange,
   onUnitChange,
 }: ProduceSelectorProps) {
@@ -96,6 +100,22 @@ export default function ProduceSelector({
           );
         })}
       </div>
+
+      {/* Custom Produce Name Input */}
+      {(selectedProduce?.id === "other-crop" || selectedProduce?.id === "other-vegetable") && (
+        <div className="rounded-2xl border border-black/5 bg-ks-bg/40 p-5 space-y-4">
+          <h3 className="font-bold text-ks-text text-sm sm:text-base">
+            {language === "hi" ? "उपज का नाम दर्ज करें" : "Enter Produce Name"}
+          </h3>
+          <input
+            type="text"
+            value={customProduceName}
+            onChange={(e) => onCustomProduceNameChange(e.target.value)}
+            placeholder={language === "hi" ? "उदा. सोयाबीन" : "e.g. Soybean"}
+            className="w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-base text-ks-text focus:border-ks-green-deep focus:outline-none"
+          />
+        </div>
+      )}
 
       {/* Quantity Input Section */}
       <div className="rounded-2xl border border-black/5 bg-ks-bg/40 p-5 space-y-4">

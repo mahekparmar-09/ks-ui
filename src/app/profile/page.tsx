@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import AppShell from "@/components/layout/AppShell";
 import { useLanguage } from "@/i18n/LanguageContext";
-import type { FarmerProfileData } from "@/data/mockHistoryData";
+import { type FarmerProfileData, MOCK_PROFILE } from "@/data/mockHistoryData";
 import {
   User, Phone, MapPin, Languages, Bell, Shield, ChevronRight,
   CheckCircle2, LogOut, Pencil, LifeBuoy, X, Check, Save,
@@ -41,9 +41,15 @@ export default function ProfilePage() {
         setProfile(parsed);
         setEditFormData(parsed);
         setNotifPrefs(parsed.notifications);
+      } else {
+        setProfile(MOCK_PROFILE);
+        setEditFormData(MOCK_PROFILE);
+        setNotifPrefs(MOCK_PROFILE.notifications);
       }
     } catch {
-      // ignore
+      setProfile(MOCK_PROFILE);
+      setEditFormData(MOCK_PROFILE);
+      setNotifPrefs(MOCK_PROFILE.notifications);
     }
   }, []);
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import AppShell from "@/components/layout/AppShell";
 import { useLanguage } from "@/i18n/LanguageContext";
+import type { Language } from "@/i18n/types";
 import { MOCK_NOTIFICATIONS } from "@/data/mockDashboardData";
 import type { AppNotification } from "@/types/farmer";
 import {
@@ -31,7 +32,7 @@ const TYPE_CONFIG: Record<
   PAYMENT_COMPLETED: { icon: IndianRupee, colorCls: "text-ks-green-deep", bgCls: "bg-ks-green-leaf/15" },
 };
 
-function formatRelativeTime(iso: string, language: "en" | "hi"): string {
+function formatRelativeTime(iso: string, language: Language): string {
   const diff = Date.now() - new Date(iso).getTime();
   const minutes = Math.floor(diff / 60000);
   const hours = Math.floor(minutes / 60);
@@ -42,8 +43,13 @@ function formatRelativeTime(iso: string, language: "en" | "hi"): string {
     if (minutes < 60) return `${minutes} मिनट पहले`;
     if (hours < 24) return `${hours} घंटे पहले`;
     return `${days} दिन पहले`;
+  } else if (language === "mr") {
+    if (minutes < 1) return "आत्ताच";
+    if (minutes < 60) return `${minutes} मिनिटांपूर्वी`;
+    if (hours < 24) return `${hours} तासांपूर्वी`;
+    return `${days} दिवसांपूर्वी`;
   } else {
-    if (minutes < 1) return "just now";
+    if (minutes < 1) return "Just now";
     if (minutes < 60) return `${minutes}m ago`;
     if (hours < 24) return `${hours}h ago`;
     return `${days}d ago`;
@@ -167,7 +173,7 @@ function NotificationItem({
   onDismiss,
 }: {
   notification: AppNotification;
-  language: "en" | "hi";
+  language: Language;
   onRead: () => void;
   onDismiss: () => void;
 }) {

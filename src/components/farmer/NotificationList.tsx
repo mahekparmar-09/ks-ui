@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import Card from "@/components/common/Card";
 import Button from "@/components/common/Button";
-import type { Translations } from "@/i18n/types";
+import type { Translations, Language } from "@/i18n/types";
 import type { AppNotification, NotificationType } from "@/types/farmer";
 import { formatRelativeSeconds } from "@/lib/format";
 
@@ -41,7 +41,7 @@ export default function NotificationList({
   notifications,
 }: {
   t: Translations;
-  language: "en" | "hi";
+  language: Language;
   notifications: AppNotification[];
 }) {
   return (

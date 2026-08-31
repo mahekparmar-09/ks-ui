@@ -166,7 +166,9 @@ export default function BookingConfirmation({ booking }: BookingConfirmationProp
             <p className="mt-0.5 font-bold text-ks-text text-sm leading-snug">
               {booking.produce
                 ? `${booking.produce.emoji} ${
-                    language === "hi" ? booking.produce.nameHi : booking.produce.nameEn
+                    (booking.produce.id === "other-crop" || booking.produce.id === "other-vegetable") && booking.customProduceName
+                      ? booking.customProduceName
+                      : language === "hi" ? booking.produce.nameHi : booking.produce.nameEn
                   } (${booking.quantity} ${booking.unit})`
                 : "Wheat (500 kg)"}
             </p>
@@ -222,21 +224,22 @@ export default function BookingConfirmation({ booking }: BookingConfirmationProp
 ================================================================
 Token Number : ${booking.token || "A148"}
 Centre       : ${booking.centre?.name || "Nashik Procurement Centre"}
-Produce      : ${booking.produce ? (language === "hi" ? booking.produce.nameHi : booking.produce.nameEn) : "Produce"} (${booking.quantity} ${booking.unit})
+Produce      : ${booking.produce ? (
+  (booking.produce.id === "other-crop" || booking.produce.id === "other-vegetable") && booking.customProduceName
+    ? booking.customProduceName
+    : (language === "hi" ? booking.produce.nameHi : booking.produce.nameEn)
+) : "Produce"} (${booking.quantity} ${booking.unit})
 Date         : ${booking.date || "Scheduled Date"}
 Time Slot    : ${booking.timeSlot?.label || "10:00 AM - 11:00 AM"}
 ================================================================
 Please arrive 15 minutes before your time slot and show this slip/QR.
 `;
-            const blob = new Blob([tokenSlip], { type: "text/plain;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `KisanSetu-Token-${booking.token || "A148"}.txt`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            import("jspdf").then(({ jsPDF }) => {
+              const doc = new jsPDF();
+              const splitText = doc.splitTextToSize(tokenSlip, 180);
+              doc.text(splitText, 10, 10);
+              doc.save(`KisanSetu-Token-${booking.token || "A148"}.pdf`);
+            });
           }}
           className="flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-white py-3 text-sm font-bold text-ks-green-deep hover:bg-ks-bg transition"
         >

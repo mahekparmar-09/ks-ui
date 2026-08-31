@@ -1,8 +1,17 @@
+import type { Language } from "@/i18n/types";
+
 export interface Farmer {
   id: string;
   name: string;
   location: string;
-  preferredLanguage: "en" | "hi";
+  preferredLanguage: Language;
+}
+
+export interface FarmerProfile {
+  id: string;
+  name: string;
+  mobile: string;
+  preferredLanguage: Language;
 }
 
 export type ProduceCategory = "crop" | "vegetable";
@@ -12,6 +21,7 @@ export interface Produce {
   category: ProduceCategory;
   nameEn: string;
   nameHi: string;
+  nameMr?: string;
   emoji: string;
 }
 

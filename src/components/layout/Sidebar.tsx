@@ -33,9 +33,9 @@ export default function Sidebar() {
 
 
   return (
-    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-black/5 bg-white px-4 py-6 lg:flex">
-      <Logo className="px-2" href="/dashboard" />
-      <nav className="mt-8 flex flex-1 flex-col gap-1" aria-label="Main navigation">
+    <aside className="sticky top-0 hidden h-screen max-h-screen w-64 shrink-0 flex-col border-r border-black/5 bg-white px-4 py-6 lg:flex overflow-y-auto">
+      <Logo className="px-2 shrink-0" href="/dashboard" />
+      <nav className="mt-8 flex flex-1 flex-col gap-1 overflow-y-auto" aria-label="Main navigation">
         {items.map((item) => {
           const active = pathname === item.href || pathname?.startsWith(item.href + "/");
           return (

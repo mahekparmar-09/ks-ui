@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
   UserCircle,
@@ -28,6 +28,7 @@ interface FarmerHeaderProps {
 export default function FarmerHeader({ unreadCount = 0 }: FarmerHeaderProps) {
   const { t, language } = useLanguage();
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const menuItems = [
@@ -136,13 +137,14 @@ export default function FarmerHeader({ unreadCount = 0 }: FarmerHeaderProps) {
               </span>
             )}
           </Link>
-          <Link
-            href="/profile"
+          <button
+            type="button"
+            onClick={() => router.push("/profile")}
             aria-label={t.nav.profile}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-ks-green-deep/15 bg-white text-ks-green-deep transition hover:bg-ks-gold-soft shadow-2xs"
           >
-            <UserCircle className="h-5 w-5" aria-hidden="true" />
-          </Link>
+            <UserCircle className="h-5 w-5 pointer-events-none" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </header>

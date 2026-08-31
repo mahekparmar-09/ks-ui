@@ -43,6 +43,7 @@ export interface BookingDate {
 export interface BookingState {
   centre: Centre | null;
   produce: ProduceItem | null;
+  customProduceName?: string;
   quantity: string;
   unit: QuantityUnit;
   date: string | null;

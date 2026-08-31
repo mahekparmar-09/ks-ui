@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import type { FarmerProfileData } from "@/data/mockHistoryData";
+import { type FarmerProfileData, MOCK_PROFILE } from "@/data/mockHistoryData";
 
 const PROFILE_STORAGE_KEY = "kisansetu-profile-data";
 
@@ -17,9 +17,11 @@ export function useFarmerProfile(): FarmerProfileData | null {
       const stored = window.localStorage.getItem(PROFILE_STORAGE_KEY);
       if (stored) {
         setProfile(JSON.parse(stored) as FarmerProfileData);
+      } else {
+        setProfile(MOCK_PROFILE);
       }
     } catch {
-      // ignore
+      setProfile(MOCK_PROFILE);
     }
   }, []);
 

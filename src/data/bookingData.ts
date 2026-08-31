@@ -56,14 +56,32 @@ export const MOCK_CENTRES: Centre[] = [
 ];
 
 export const MOCK_PRODUCE: ProduceItem[] = [
+  // Crops
   { id: "wheat", category: "crop", nameEn: "Wheat", nameHi: "गेहूं", emoji: "🌾" },
   { id: "rice", category: "crop", nameEn: "Rice", nameHi: "चावल", emoji: "🌾" },
   { id: "maize", category: "crop", nameEn: "Maize", nameHi: "मक्का", emoji: "🌽" },
   { id: "mustard", category: "crop", nameEn: "Mustard", nameHi: "सरसों", emoji: "🌱" },
+  { id: "sugarcane", category: "crop", nameEn: "Sugarcane", nameHi: "गन्ना", emoji: "🎋" },
+  { id: "cotton", category: "crop", nameEn: "Cotton", nameHi: "कपास", emoji: "☁️" },
+  { id: "soybean", category: "crop", nameEn: "Soybean", nameHi: "सोयाबीन", emoji: "🫘" },
+  { id: "barley", category: "crop", nameEn: "Barley", nameHi: "जौ", emoji: "🌾" },
+  { id: "millet", category: "crop", nameEn: "Millet", nameHi: "बाजरा", emoji: "🌾" },
+  { id: "other-crop", category: "crop", nameEn: "Other", nameHi: "अन्य", emoji: "✍️" },
+
+  // Vegetables
   { id: "tomato", category: "vegetable", nameEn: "Tomato", nameHi: "टमाटर", emoji: "🍅" },
   { id: "onion", category: "vegetable", nameEn: "Onion", nameHi: "प्याज", emoji: "🧅" },
   { id: "potato", category: "vegetable", nameEn: "Potato", nameHi: "आलू", emoji: "🥔" },
   { id: "green-peas", category: "vegetable", nameEn: "Green Peas", nameHi: "मटर", emoji: "🫛" },
+  { id: "cabbage", category: "vegetable", nameEn: "Cabbage", nameHi: "पत्ता गोभी", emoji: "🥬" },
+  { id: "cauliflower", category: "vegetable", nameEn: "Cauliflower", nameHi: "फूल गोभी", emoji: "🥦" },
+  { id: "carrot", category: "vegetable", nameEn: "Carrot", nameHi: "गाजर", emoji: "🥕" },
+  { id: "spinach", category: "vegetable", nameEn: "Spinach", nameHi: "पालक", emoji: "🥬" },
+  { id: "brinjal", category: "vegetable", nameEn: "Brinjal", nameHi: "बैंगन", emoji: "🍆" },
+  { id: "capsicum", category: "vegetable", nameEn: "Capsicum", nameHi: "शिमला मिर्च", emoji: "🫑" },
+  { id: "lady-finger", category: "vegetable", nameEn: "Lady Finger", nameHi: "भिंडी", emoji: "🥒" },
+  { id: "bottle-gourd", category: "vegetable", nameEn: "Bottle Gourd", nameHi: "लौकी", emoji: "🥒" },
+  { id: "other-vegetable", category: "vegetable", nameEn: "Other", nameHi: "अन्य", emoji: "✍️" },
 ];
 
 export const MOCK_DATES: BookingDate[] = Array.from({ length: 30 }).map((_, i) => {

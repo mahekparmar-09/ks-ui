@@ -45,7 +45,9 @@ export default function BookingSummary({ booking, compact = false }: BookingSumm
             <p className="font-bold text-ks-text mt-0.5">
               {booking.produce
                 ? `${booking.produce.emoji} ${
-                    language === "hi" ? booking.produce.nameHi : booking.produce.nameEn
+                    (booking.produce.id === "other-crop" || booking.produce.id === "other-vegetable") && booking.customProduceName
+                      ? booking.customProduceName
+                      : language === "hi" ? booking.produce.nameHi : booking.produce.nameEn
                   }`
                 : "—"}
             </p>
