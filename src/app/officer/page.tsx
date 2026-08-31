@@ -4,41 +4,49 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { mockQueueData } from '../../data/mockOfficerQueue';
 import { mockDashboardKPIs } from '../../data/mockOfficer';
-
-const kpis = [
-  { label: 'Total Booked', value: 48, icon: '📋', sub: 'today' },
-  { label: 'Checked In',   value: 31, icon: '✅', sub: 'arrived' },
-  { label: 'Waiting',      value: 12, icon: '⏳', sub: 'in queue', highlight: true },
-  { label: 'Completed',    value: 19, icon: '🏁', sub: 'processed' },
-];
-
-const quickActions = [
-  { icon: '🎫', label: 'Call Next Token', sub: 'Move the queue forward', href: '/officer/queue', bg: 'bg-[#176B3A]/10' },
-  { icon: '✅', label: 'Check In Farmer', sub: 'Verify and check in', href: '/officer/queue', bg: 'bg-[#F2B84B]/15' },
-  { icon: '⚖️', label: 'Start Weighment', sub: 'Record produce weight', href: '/officer/weighment', bg: 'bg-[#176B3A]/10' },
-  { icon: '📦', label: 'Process Procurement', sub: 'Accept or reject produce', href: '/officer/procurement', bg: 'bg-slate-100' },
-];
-
-const alerts = [
-  { type: 'warn', icon: '⚠️', title: 'Centre backlog is above normal', desc: '12 farmers currently waiting.' },
-  { type: 'warn', icon: '⚠️', title: 'Weighing machine #2 requires attention', desc: 'Last reported issue 15 minutes ago.' },
-  { type: 'ok',   icon: '✓',  title: 'Counter 1 is operating normally', desc: '' },
-];
+import { useLanguage } from '@/i18n/LanguageContext';
 
 export default function OfficerDashboardPage() {
   const serving = mockQueueData.find(q => q.status === 'SERVING');
   const nextInQueue = mockQueueData.filter(q => q.status === 'CHECKED_IN' || q.status === 'BOOKED').slice(0, 4);
   const [calledNext, setCalledNext] = useState(false);
+  const { language } = useLanguage();
+  const isHi = language === 'hi';
+  const isMr = language === 'mr';
+
+  const kpis = [
+    { label: isMr ? 'एकूण बुकिंग्ज' : isHi ? 'कुल बुकिंग' : 'Total Booked', value: 48, icon: '📋', sub: isMr ? 'आज' : isHi ? 'आज' : 'today' },
+    { label: isMr ? 'उपस्थित शेतकरी' : isHi ? 'चेक-इन किसान' : 'Checked In', value: 31, icon: '✅', sub: isMr ? 'केंद्रावर हजर' : isHi ? 'पहुंचे' : 'arrived' },
+    { label: isMr ? 'प्रतीक्षेत' : isHi ? 'प्रतीक्षारत' : 'Waiting', value: 12, icon: '⏳', sub: isMr ? 'रांगेत' : isHi ? 'कतार में' : 'in queue', highlight: true },
+    { label: isMr ? 'पूर्ण खरेदी' : isHi ? 'पूर्ण' : 'Completed', value: 19, icon: '🏁', sub: isMr ? 'प्रक्रिया पूर्ण' : isHi ? 'संसाधित' : 'processed' },
+  ];
+
+  const quickActions = [
+    { icon: '🎫', label: isMr ? 'पुढील टोकन पुकारा' : isHi ? 'अगला टोकन बुलाएं' : 'Call Next Token', sub: isMr ? 'रांग पुढे न्या' : isHi ? 'कतार आगे बढ़ाएं' : 'Move the queue forward', href: '/officer/queue', bg: 'bg-[#176B3A]/10' },
+    { icon: '✅', label: isMr ? 'शेतकरी चेक-इन' : isHi ? 'किसान चेक-इन' : 'Check In Farmer', sub: isMr ? 'सत्यापित करून चेक-इन करा' : isHi ? 'सत्यापित और चेक-इन करें' : 'Verify and check in', href: '/officer/queue', bg: 'bg-[#F2B84B]/15' },
+    { icon: '⚖️', label: isMr ? 'वजन नोंदवा' : isHi ? 'तौल शुरू करें' : 'Start Weighment', sub: isMr ? 'शेतमालाचे वजन नोंदवा' : isHi ? 'उपज का वजन रिकॉर्ड करें' : 'Record produce weight', href: '/officer/weighment', bg: 'bg-[#176B3A]/10' },
+    { icon: '📦', label: isMr ? 'खरेदी प्रक्रिया' : isHi ? 'खरीद प्रक्रिया' : 'Process Procurement', sub: isMr ? 'शेतमाल स्वीकारा / नाकारा' : isHi ? 'उपज स्वीकार या अस्वीकार करें' : 'Accept or reject produce', href: '/officer/procurement', bg: 'bg-slate-100' },
+  ];
+
+  const alerts = [
+    { type: 'warn', icon: '⚠️', title: isMr ? 'केंद्रावरील बॅकलॉग वेळेपेक्षा जास्त आहे' : isHi ? 'केंद्र बैकलॉग सामान्य से अधिक है' : 'Centre backlog is above normal', desc: isMr ? '१२ शेतकरी सध्या प्रतीक्षेत आहेत.' : isHi ? '12 किसान वर्तमान में प्रतीक्षा कर रहे हैं।' : '12 farmers currently waiting.' },
+    { type: 'warn', icon: '⚠️', title: isMr ? 'वजन काटा क्र. २ तपासणे आवश्यक' : isHi ? 'वजन मशीन #2 पर ध्यान देने की आवश्यकता है' : 'Weighing machine #2 requires attention', desc: isMr ? '१५ मिनिटांपूर्वी त्रुटी नोंदवली.' : isHi ? '15 मिनट पहले समस्या दर्ज की गई।' : 'Last reported issue 15 minutes ago.' },
+    { type: 'ok',   icon: '✓',  title: isMr ? 'काउंटर १ सुरळीत सुरू आहे' : isHi ? 'काउंटर 1 सामान्य रूप से काम कर रहा है' : 'Counter 1 is operating normally', desc: '' },
+  ];
 
   return (
     <div className="space-y-8">
       {/* Page heading */}
       <div>
-        <h1 className="text-2xl font-bold text-[#176B3A]">Procurement Centre Dashboard</h1>
-        <p className="mt-1 text-sm text-gray-500">Today&apos;s procurement-centre overview</p>
+        <h1 className="text-2xl font-bold text-[#176B3A]">
+          {isMr ? 'खरेदी केंद्र अधिकारी डॅशबोर्ड' : isHi ? 'खरीद केंद्र अधिकारी डैशबोर्ड' : 'Procurement Centre Dashboard'}
+        </h1>
+        <p className="mt-1 text-sm text-gray-500">
+          {isMr ? 'आजचा खरेदी केंद्र आढावा' : isHi ? 'आज का खरीद-केंद्र अवलोकन' : "Today's procurement-centre overview"}
+        </p>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-gray-500">
           <span>📍</span>
-          <span>Nashik Procurement Centre, Nashik, Maharashtra</span>
+          <span>{isMr ? 'नाशिक खरेदी केंद्र, नाशिक, महाराष्ट्र' : isHi ? 'नासिक खरीद केंद्र, नासिक, महाराष्ट्र' : 'Nashik Procurement Centre, Nashik, Maharashtra'}</span>
         </p>
       </div>
 
@@ -61,7 +69,9 @@ export default function OfficerDashboardPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Centre Status */}
         <div className="rounded-[20px] border border-gray-100 bg-white p-6 shadow-xs">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Procurement Centre</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">
+            {isMr ? 'खरेदी केंद्र' : isHi ? 'खरीद केंद्र' : 'Procurement Centre'}
+          </p>
           <h2 className="text-lg font-bold text-gray-900">{mockDashboardKPIs.centreName}</h2>
           <p className="text-sm text-gray-500 mb-4">{mockDashboardKPIs.centreLocation}</p>
 
@@ -70,27 +80,39 @@ export default function OfficerDashboardPage() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
             </span>
-            <span className="text-sm font-semibold text-emerald-700">Centre Open</span>
+            <span className="text-sm font-semibold text-emerald-700">
+              {isMr ? 'केंद्र सुरू आहे' : isHi ? 'केंद्र खुला है' : 'Centre Open'}
+            </span>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="rounded-2xl bg-gray-50 p-4">
-              <p className="text-xs text-gray-500 mb-1">Counters Active</p>
+              <p className="text-xs text-gray-500 mb-1">
+                {isMr ? 'सक्रिय काउंटर्स' : isHi ? 'सक्रिय काउंटर' : 'Counters Active'}
+              </p>
               <p className="text-xl font-bold text-[#176B3A]">3 / 4</p>
             </div>
             <div className="rounded-2xl bg-gray-50 p-4">
-              <p className="text-xs text-gray-500 mb-1">Operating Status</p>
+              <p className="text-xs text-gray-500 mb-1">
+                {isMr ? 'कामकाज स्थिती' : isHi ? 'ऑपरेटिंग स्थिति' : 'Operating Status'}
+              </p>
               <div className="flex items-center gap-1.5 mt-1">
                 <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
-                <p className="text-sm font-semibold text-emerald-700">Moving Normally</p>
+                <p className="text-sm font-semibold text-emerald-700">
+                  {isMr ? 'सामान्य गतीने सुरू' : isHi ? 'सामान्य रूप से सक्रिय' : 'Moving Normally'}
+                </p>
               </div>
             </div>
             <div className="rounded-2xl bg-gray-50 p-4">
-              <p className="text-xs text-gray-500 mb-1">Pending Procurement</p>
+              <p className="text-xs text-gray-500 mb-1">
+                {isMr ? 'प्रलंबित खरेदी' : isHi ? 'लंबित खरीद' : 'Pending Procurement'}
+              </p>
               <p className="text-xl font-bold text-[#17231D]">12</p>
             </div>
             <div className="rounded-2xl bg-[#FFF9EC] border border-[#F2B84B]/30 p-4">
-              <p className="text-xs text-gray-500 mb-1">Est. Backlog</p>
+              <p className="text-xs text-gray-500 mb-1">
+                {isMr ? 'अंदाजे बॅकलॉग' : isHi ? 'अनुमानित बैकलॉग' : 'Est. Backlog'}
+              </p>
               <p className="text-xl font-bold text-amber-700">~42 min</p>
             </div>
           </div>
@@ -98,7 +120,9 @@ export default function OfficerDashboardPage() {
 
         {/* Currently Serving Card */}
         <div className="rounded-[20px] border border-gray-100 bg-white p-6 shadow-xs">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Currently Serving</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">
+            {isMr ? 'सध्या सेवा सुरू असलेले टोकन' : isHi ? 'वर्तमान में सेवारत' : 'Currently Serving'}
+          </p>
 
           {serving ? (
             <>
@@ -113,22 +137,24 @@ export default function OfficerDashboardPage() {
                   onClick={() => {}}
                   className="flex-1 rounded-2xl bg-[#176B3A] py-2.5 text-sm font-semibold text-white hover:bg-[#145E33] transition-colors"
                 >
-                  Complete Current
+                  {isMr ? 'सध्याचे पूर्ण करा' : isHi ? 'वर्तमान पूर्ण करें' : 'Complete Current'}
                 </button>
                 <Link
                   href="/officer/queue"
                   className="flex-1 rounded-2xl border border-[#176B3A] py-2.5 text-center text-sm font-semibold text-[#176B3A] hover:bg-emerald-50 transition-colors"
                 >
-                  View Details
+                  {isMr ? 'तपशील पहा' : isHi ? 'विवरण देखें' : 'View Details'}
                 </Link>
               </div>
             </>
           ) : (
             <div className="flex flex-col items-center justify-center py-10 text-gray-400">
               <span className="text-4xl mb-2">🎫</span>
-              <p className="text-sm font-medium">No one being served currently</p>
+              <p className="text-sm font-medium">
+                {isMr ? 'सध्या कोणावरही प्रक्रिया सुरू नाही' : isHi ? 'वर्तमान में कोई सेवा नहीं ले रहा है' : 'No one being served currently'}
+              </p>
               <Link href="/officer/queue" className="mt-3 text-sm font-semibold text-[#176B3A] hover:underline">
-                Go to Queue →
+                {isMr ? 'रांगेकडे जा →' : isHi ? 'कतार पर जाएं →' : 'Go to Queue →'}
               </Link>
             </div>
           )}
@@ -137,7 +163,9 @@ export default function OfficerDashboardPage() {
 
       {/* Quick Actions — same card style as Farmer UI */}
       <div>
-        <h2 className="text-lg font-bold text-gray-900 mb-4">Quick Actions</h2>
+        <h2 className="text-lg font-bold text-gray-900 mb-4">
+          {isMr ? 'द्रुत कृती (Quick Actions)' : isHi ? 'त्वरित कार्रवाई' : 'Quick Actions'}
+        </h2>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {quickActions.map((action) => (
             <Link
@@ -160,21 +188,35 @@ export default function OfficerDashboardPage() {
         {/* Queue Preview Table */}
         <div className="lg:col-span-2 rounded-[20px] border border-gray-100 bg-white shadow-xs overflow-hidden">
           <div className="flex items-center justify-between px-6 py-4 border-b border-gray-50">
-            <h2 className="font-bold text-gray-900">Current Queue</h2>
+            <h2 className="font-bold text-gray-900">
+              {isMr ? 'सध्याची थेट रांग' : isHi ? 'वर्तमान कतार' : 'Current Queue'}
+            </h2>
             <Link href="/officer/queue" className="text-sm font-semibold text-[#176B3A] hover:underline">
-              View All →
+              {isMr ? 'सर्व पहा →' : isHi ? 'सभी देखें →' : 'View All →'}
             </Link>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-gray-50/70">
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Token</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Farmer</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Produce</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Est. Qty</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Action</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    {isMr ? 'टोकन' : isHi ? 'टोकन' : 'Token'}
+                  </th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    {isMr ? 'शेतकरी' : isHi ? 'किसान' : 'Farmer'}
+                  </th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    {isMr ? 'शेतमाल' : isHi ? 'उपज' : 'Produce'}
+                  </th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    {isMr ? 'अंदाजे वजन' : isHi ? 'अनुमानित मात्रा' : 'Est. Qty'}
+                  </th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    {isMr ? 'स्थिती' : isHi ? 'स्थिति' : 'Status'}
+                  </th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    {isMr ? 'कृती' : isHi ? 'कार्रवाई' : 'Action'}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
@@ -190,7 +232,11 @@ export default function OfficerDashboardPage() {
                         : item.status === 'SERVING' ? 'bg-emerald-50 text-emerald-700'
                         : 'bg-amber-50 text-amber-700'}`}
                       >
-                        {item.statusLabel}
+                        {item.status === 'CHECKED_IN'
+                          ? (isMr ? 'केंद्रावर हजर' : isHi ? 'चेक-इन' : item.statusLabel)
+                          : item.status === 'SERVING'
+                          ? (isMr ? 'सुरू' : isHi ? 'सेवारत' : item.statusLabel)
+                          : (isMr ? 'स्लॉट बुक' : isHi ? 'बुक' : item.statusLabel)}
                       </span>
                     </td>
                     <td className="px-4 py-3">
@@ -198,7 +244,9 @@ export default function OfficerDashboardPage() {
                         href="/officer/queue"
                         className="rounded-xl border border-[#176B3A] px-3 py-1.5 text-xs font-semibold text-[#176B3A] hover:bg-emerald-50 transition-colors"
                       >
-                        {item.status === 'BOOKED' ? 'Check In' : 'Call'}
+                        {item.status === 'BOOKED'
+                          ? (isMr ? 'चेक-इन' : isHi ? 'चेक इन' : 'Check In')
+                          : (isMr ? 'पुकारा' : isHi ? 'बुलाएं' : 'Call')}
                       </Link>
                     </td>
                   </tr>
@@ -210,7 +258,9 @@ export default function OfficerDashboardPage() {
 
         {/* Alerts Panel */}
         <div className="rounded-[20px] border border-gray-100 bg-white p-6 shadow-xs">
-          <h2 className="font-bold text-gray-900 mb-4">Important Alerts</h2>
+          <h2 className="font-bold text-gray-900 mb-4">
+            {isMr ? 'महत्त्वाच्या सूचना व अलर्ट्स' : isHi ? 'महत्वपूर्ण अलर्ट' : 'Important Alerts'}
+          </h2>
           <div className="space-y-3">
             {alerts.map((a, i) => (
               <div
@@ -231,12 +281,16 @@ export default function OfficerDashboardPage() {
           </div>
 
           <div className="mt-6 border-t border-gray-100 pt-4">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">Call Next Token</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">
+              {isMr ? 'पुढील टोकन पुकारा' : isHi ? 'अगला टोकन बुलाएं' : 'Call Next Token'}
+            </p>
             <button
               onClick={() => setCalledNext(true)}
               className={`w-full rounded-2xl py-2.5 text-sm font-semibold transition-all ${calledNext ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-[#176B3A] text-white hover:bg-[#145E33]'}`}
             >
-              {calledNext ? '✓ Called K-024' : '📢 Call Next Token'}
+              {calledNext
+                ? (isMr ? '✓ K-024 पुकारले गेले' : isHi ? '✓ K-024 बुलाया गया' : '✓ Called K-024')
+                : (isMr ? '📢 पुढील टोकन पुकारा' : isHi ? '📢 अगला टोकन बुलाएं' : '📢 Call Next Token')}
             </button>
           </div>
         </div>

@@ -4,8 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { mockQueueData } from '../../../data/mockOfficerQueue';
 import { QueueItem, TokenStatus } from '../../../types/officerTypes';
-
-const STATUS_TABS = ['All', 'Waiting', 'Checked In', 'Serving', 'Completed', 'Skipped'] as const;
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const statusColor = (status: TokenStatus) => {
   switch (status) {
@@ -23,6 +22,19 @@ interface ModalState {
 }
 
 export default function QueuePage() {
+  const { language } = useLanguage();
+  const isHi = language === 'hi';
+  const isMr = language === 'mr';
+
+  const STATUS_TABS = [
+    { key: 'All', label: isMr ? 'सर्व' : isHi ? 'सभी' : 'All' },
+    { key: 'Waiting', label: isMr ? 'प्रतीक्षेत' : isHi ? 'प्रतीक्षारत' : 'Waiting' },
+    { key: 'Checked In', label: isMr ? 'हजर' : isHi ? 'चेक-इन' : 'Checked In' },
+    { key: 'Serving', label: isMr ? 'सुरू' : isHi ? 'सेवारत' : 'Serving' },
+    { key: 'Completed', label: isMr ? 'पूर्ण' : isHi ? 'पूर्ण' : 'Completed' },
+    { key: 'Skipped', label: isMr ? 'सोडलेले' : isHi ? 'छोड़ा गया' : 'Skipped' },
+  ];
+
   const [queueItems, setQueueItems] = useState<QueueItem[]>(mockQueueData);
   const [activeTab, setActiveTab] = useState<string>('All');
   const [search, setSearch] = useState('');
@@ -77,18 +89,26 @@ export default function QueuePage() {
     <div className="space-y-6">
       {/* Page heading */}
       <div>
-        <h1 className="text-2xl font-bold text-[#176B3A]">Today&apos;s Queue</h1>
-        <p className="mt-1 text-sm text-gray-500">Manage farmer check-ins, tokens and counter operations.</p>
+        <h1 className="text-2xl font-bold text-[#176B3A]">
+          {isMr ? 'आजची थेट रांग' : isHi ? 'आज की कतार' : "Today's Queue"}
+        </h1>
+        <p className="mt-1 text-sm text-gray-500">
+          {isMr
+            ? 'शेतकरी चेक-इन, टोकन्स आणि काउंटर कामकाजाचे व्यवस्थापन करा.'
+            : isHi
+            ? 'किसान चेक-इन, टोकन और काउंटर संचालन प्रबंधित करें।'
+            : 'Manage farmer check-ins, tokens and counter operations.'}
+        </p>
       </div>
 
       {/* Summary bar */}
       <div className="flex flex-wrap gap-4">
         {[
-          { label: 'Booked', value: 48 },
-          { label: 'Checked In', value: counts.checkedIn },
-          { label: 'Waiting', value: counts.waiting },
-          { label: 'Serving', value: counts.serving },
-          { label: 'Completed', value: counts.completed },
+          { label: isMr ? 'एकूण बुकिंग' : isHi ? 'बुक' : 'Booked', value: 48 },
+          { label: isMr ? 'उपस्थित' : isHi ? 'चेक-इन' : 'Checked In', value: counts.checkedIn },
+          { label: isMr ? 'प्रतीक्षेत' : isHi ? 'प्रतीक्षारत' : 'Waiting', value: counts.waiting },
+          { label: isMr ? 'सुरू' : isHi ? 'सेवारत' : 'Serving', value: counts.serving },
+          { label: isMr ? 'पूर्ण' : isHi ? 'पूर्ण' : 'Completed', value: counts.completed },
         ].map((s) => (
           <div key={s.label} className="rounded-2xl border border-gray-100 bg-white px-5 py-3 shadow-xs">
             <p className="text-xs text-gray-500 font-medium">{s.label}</p>
@@ -100,7 +120,9 @@ export default function QueuePage() {
       {/* Currently Serving Card */}
       {serving && (
         <div className="rounded-[20px] border border-gray-100 bg-white p-6 shadow-xs">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">Currently Serving</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">
+            {isMr ? 'सध्या सेवा सुरू असलेले टोकन' : isHi ? 'वर्तमान में सेवारत' : 'Currently Serving'}
+          </p>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="rounded-2xl border-2 border-dashed border-[#F2B84B] bg-[#FFF9EC] px-6 py-4 text-center min-w-[100px]">
@@ -149,18 +171,18 @@ export default function QueuePage() {
               type="text"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder="Search farmer or token..."
+              placeholder={isMr ? "शेतकरी किंवा टोकन शोधा..." : isHi ? "किसान या टोकन खोजें..." : "Search farmer or token..."}
               className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2 pl-9 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#176B3A] focus:outline-none focus:bg-white"
             />
           </div>
           <div className="flex flex-wrap gap-1.5">
             {STATUS_TABS.map(tab => (
               <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${activeTab === tab ? 'bg-[#176B3A] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+                key={tab.key}
+                onClick={() => setActiveTab(tab.key)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${activeTab === tab.key ? 'bg-[#176B3A] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
               >
-                {tab}
+                {tab.label}
               </button>
             ))}
           </div>
@@ -171,14 +193,30 @@ export default function QueuePage() {
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-gray-50/60">
-                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">Token</th>
-                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">Farmer</th>
-                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">Produce</th>
-                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">Est. Qty</th>
-                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">Appt.</th>
-                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</th>
-                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">Ahead</th>
-                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">Action</th>
+                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                  {isMr ? 'टोकन' : isHi ? 'टोकन' : 'Token'}
+                </th>
+                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                  {isMr ? 'शेतकरी' : isHi ? 'किसान' : 'Farmer'}
+                </th>
+                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                  {isMr ? 'शेतमाल' : isHi ? 'उपज' : 'Produce'}
+                </th>
+                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                  {isMr ? 'अंदाजे वजन' : isHi ? 'अनुमानित मात्रा' : 'Est. Qty'}
+                </th>
+                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                  {isMr ? 'वेळ' : isHi ? 'समय' : 'Appt.'}
+                </th>
+                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                  {isMr ? 'स्थिती' : isHi ? 'स्थिति' : 'Status'}
+                </th>
+                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                  {isMr ? 'पुढे शेतकरी' : isHi ? 'आगे किसान' : 'Ahead'}
+                </th>
+                <th className="px-5 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                  {isMr ? 'कृती' : isHi ? 'कार्रवाई' : 'Action'}
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">

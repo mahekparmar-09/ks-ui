@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { useLanguage } from '@/i18n/LanguageContext';
+
 interface SidebarProps {
   isOpen?: boolean;
   onClose?: () => void;
@@ -12,20 +14,23 @@ interface SidebarProps {
 export const OfficerSidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => {
   const pathname = usePathname();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const { language } = useLanguage();
+  const isHi = language === 'hi';
+  const isMr = language === 'mr';
 
   const navItems = [
-    { name: 'Dashboard', href: '/officer', icon: '⊞', matchExact: true },
-    { name: 'Queue',     href: '/officer/queue',         icon: '🎫', badge: '12', matchExact: false },
-    { name: 'Procurement', href: '/officer/procurement', icon: '📦', matchExact: false },
-    { name: 'Weighment', href: '/officer/weighment',     icon: '⚖️', matchExact: false },
-    { name: 'Exceptions', href: '/officer/exceptions',   icon: '⚠️', badge: '3', matchExact: false },
-    { name: 'Notifications', href: '/officer/notifications', icon: '🔔', badge: '3', matchExact: false },
-    { name: 'Profile',   href: '/officer/profile',       icon: '👤', matchExact: false },
-    { name: 'Help',      href: '/officer',               icon: '❓', matchExact: false },
+    { name: isMr ? 'डॅशबोर्ड' : isHi ? 'डैशबोर्ड' : 'Dashboard', href: '/officer', icon: '⊞', matchExact: true },
+    { name: isMr ? 'थेट रांग' : isHi ? 'कतार' : 'Queue', href: '/officer/queue', icon: '🎫', badge: '12', matchExact: false },
+    { name: isMr ? 'खरेदी प्रक्रिया' : isHi ? 'खरीद प्रक्रिया' : 'Procurement', href: '/officer/procurement', icon: '📦', matchExact: false },
+    { name: isMr ? 'वजन नोंदणी' : isHi ? 'तौल / वजन' : 'Weighment', href: '/officer/weighment', icon: '⚖️', matchExact: false },
+    { name: isMr ? 'अपवाद / त्रुटी' : isHi ? 'अपवाद' : 'Exceptions', href: '/officer/exceptions', icon: '⚠️', badge: '3', matchExact: false },
+    { name: isMr ? 'सूचना' : isHi ? 'सूचनाएं' : 'Notifications', href: '/officer/notifications', icon: '🔔', badge: '3', matchExact: false },
+    { name: isMr ? 'माझे प्रोफाईल' : isHi ? 'प्रोफ़ाइल' : 'Profile', href: '/officer/profile', icon: '👤', matchExact: false },
+    { name: isMr ? 'मदत व समर्थन' : isHi ? 'मदद' : 'Help', href: '/officer', icon: '❓', matchExact: false },
   ];
 
   const isActive = (item: typeof navItems[0]) => {
-    if (item.name === 'Help') return false;
+    if (item.href === '/officer' && (item.name === 'Help' || item.name === 'मदद' || item.name === 'मदत व समर्थन')) return false;
     if (item.matchExact) return pathname === '/officer' || pathname === '/officer/dashboard';
     return pathname.startsWith(item.href);
   };
@@ -125,7 +130,7 @@ export const OfficerSidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose
             className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-medium text-gray-600 hover:bg-rose-50 hover:text-rose-600 transition-colors"
           >
             <span className="text-[18px]">🚪</span>
-            <span>Logout</span>
+            <span>{isMr ? 'लॉगआउट' : isHi ? 'लॉग आउट' : 'Logout'}</span>
           </button>
         </div>
       </aside>
@@ -134,16 +139,22 @@ export const OfficerSidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose
       {showLogoutModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4">
           <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl">
-            <h3 className="text-lg font-bold text-gray-900">Logout from KisanSetu?</h3>
+            <h3 className="text-lg font-bold text-gray-900">
+              {isMr ? 'किसानसेतूमधून लॉगआउट करायचे?' : isHi ? 'किसानसेतु से लॉग आउट करें?' : 'Logout from KisanSetu?'}
+            </h3>
             <p className="mt-2 text-sm text-gray-500">
-              Your active procurement session at Nashik Centre will end.
+              {isMr
+                ? 'नाशिक केंद्रावरील तुमचे सक्रिय खरेदी सत्र समाप्त होईल.'
+                : isHi
+                ? 'नासिक केंद्र पर आपका सक्रिय खरीद सत्र समाप्त हो जाएगा।'
+                : 'Your active procurement session at Nashik Centre will end.'}
             </p>
             <div className="mt-6 flex gap-3">
               <button
                 onClick={() => setShowLogoutModal(false)}
                 className="flex-1 rounded-2xl border border-gray-200 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50"
               >
-                Cancel
+                {isMr ? 'रद्द करा' : isHi ? 'रद्द करें' : 'Cancel'}
               </button>
               <button
                 onClick={() => {
@@ -155,7 +166,7 @@ export const OfficerSidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose
                 }}
                 className="flex-1 rounded-2xl bg-[#176B3A] py-2.5 text-sm font-semibold text-white hover:bg-[#145E33]"
               >
-                Logout
+                {isMr ? 'लॉगआउट' : isHi ? 'लॉग आउट' : 'Logout'}
               </button>
             </div>
           </div>

@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import LanguageSelector from '@/components/common/LanguageSelector';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 interface HeaderProps {
   onToggleSidebar?: () => void;
@@ -11,15 +12,18 @@ interface HeaderProps {
 
 export const OfficerHeader: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
   const pathname = usePathname();
+  const { language } = useLanguage();
+  const isHi = language === 'hi';
+  const isMr = language === 'mr';
 
   const topNavItems = [
-    { name: 'Dashboard', href: '/officer', matchExact: true },
-    { name: 'Queue',     href: '/officer/queue', matchExact: false },
-    { name: 'Procurement', href: '/officer/procurement', matchExact: false },
-    { name: 'Weighment', href: '/officer/weighment', matchExact: false },
-    { name: 'Exceptions', href: '/officer/exceptions', matchExact: false },
-    { name: 'Notifications', href: '/officer/notifications', matchExact: false },
-    { name: 'Profile',   href: '/officer/profile', matchExact: false },
+    { name: isMr ? 'डॅशबोर्ड' : isHi ? 'डैशबोर्ड' : 'Dashboard', href: '/officer', matchExact: true },
+    { name: isMr ? 'थेट रांग' : isHi ? 'कतार' : 'Queue', href: '/officer/queue', matchExact: false },
+    { name: isMr ? 'खरेदी प्रक्रिया' : isHi ? 'खरीद प्रक्रिया' : 'Procurement', href: '/officer/procurement', matchExact: false },
+    { name: isMr ? 'वजन नोंदणी' : isHi ? 'तौल / वजन' : 'Weighment', href: '/officer/weighment', matchExact: false },
+    { name: isMr ? 'अपवाद / त्रुटी' : isHi ? 'अपवाद' : 'Exceptions', href: '/officer/exceptions', matchExact: false },
+    { name: isMr ? 'सूचना' : isHi ? 'सूचनाएं' : 'Notifications', href: '/officer/notifications', matchExact: false },
+    { name: isMr ? 'माझे प्रोफाईल' : isHi ? 'प्रोफ़ाइल' : 'Profile', href: '/officer/profile', matchExact: false },
   ];
 
   const isActive = (item: typeof topNavItems[0]) => {
