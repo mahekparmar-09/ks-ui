@@ -3,7 +3,7 @@
 import AppShell from "@/components/layout/AppShell";
 import WelcomeSection from "@/components/farmer/WelcomeSection";
 import ActiveBookingCard from "@/components/farmer/ActiveBookingCard";
-import QueueSummary from "@/components/farmer/QueueSummary";
+
 import QuickActions from "@/components/farmer/QuickActions";
 import UpcomingBooking from "@/components/farmer/UpcomingBooking";
 import ProcurementProgress from "@/components/farmer/ProcurementProgress";
@@ -35,28 +35,15 @@ export default function DashboardPage() {
       <div className="space-y-5">
         <WelcomeSection t={t} name={farmerName} location={farmerLocation} />
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <ActiveBookingCard
-              t={t}
-              language={language}
-              booking={MOCK_ACTIVE_BOOKING}
-              currentToken={INITIAL_QUEUE_DATA.currentToken}
-              farmersAhead={INITIAL_QUEUE_DATA.farmersAhead}
-              etaMin={INITIAL_QUEUE_DATA.estimatedWaitMin}
-              etaMax={INITIAL_QUEUE_DATA.estimatedWaitMax}
-            />
-          </div>
-          <QueueSummary
-            t={t}
-            currentToken={INITIAL_QUEUE_DATA.currentToken}
-            farmerToken={INITIAL_QUEUE_DATA.farmerToken}
-            farmersAhead={INITIAL_QUEUE_DATA.farmersAhead}
-            etaMin={INITIAL_QUEUE_DATA.estimatedWaitMin}
-            etaMax={INITIAL_QUEUE_DATA.estimatedWaitMax}
-            status={INITIAL_QUEUE_DATA.queueStatus}
-          />
-        </div>
+        <ActiveBookingCard
+          t={t}
+          language={language}
+          booking={MOCK_ACTIVE_BOOKING}
+          currentToken={INITIAL_QUEUE_DATA.currentToken}
+          farmersAhead={INITIAL_QUEUE_DATA.farmersAhead}
+          etaMin={INITIAL_QUEUE_DATA.estimatedWaitMin}
+          etaMax={INITIAL_QUEUE_DATA.estimatedWaitMax}
+        />
 
         <QuickActions t={t} />
 

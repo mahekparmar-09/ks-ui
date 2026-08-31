@@ -1,9 +1,10 @@
 import { CheckCircle2, Clock, XCircle, AlertTriangle, IndianRupee, Building, ChevronRight } from "lucide-react";
 import type { PaymentHistoryItem } from "@/types/history";
+import type { Language } from "@/i18n/types";
 
 interface PaymentHistoryCardProps {
   item: PaymentHistoryItem;
-  language: "en" | "hi";
+  language: Language;
   onViewDetails: (item: PaymentHistoryItem) => void;
 }
 

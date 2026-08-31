@@ -157,7 +157,18 @@ export default function ProfilePage() {
             <p className="mt-2 text-sm text-gray-500">Your active session at {officer.assignedCentre} will end.</p>
             <div className="mt-6 flex gap-3">
               <button onClick={() => setShowLogout(false)} className="flex-1 rounded-2xl border border-gray-200 py-2.5 text-sm font-semibold text-gray-700">Cancel</button>
-              <button onClick={() => setShowLogout(false)} className="flex-1 rounded-2xl bg-[#176B3A] py-2.5 text-sm font-semibold text-white">Logout</button>
+              <button
+                onClick={() => {
+                  if (typeof window !== 'undefined') {
+                    window.localStorage.removeItem('kisansetu-officer-auth');
+                  }
+                  setShowLogout(false);
+                  window.location.href = '/officer/login';
+                }}
+                className="flex-1 rounded-2xl bg-[#176B3A] py-2.5 text-sm font-semibold text-white"
+              >
+                Logout
+              </button>
             </div>
           </div>
         </div>

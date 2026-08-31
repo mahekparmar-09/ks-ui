@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import LanguageSelector from '@/components/common/LanguageSelector';
 
 interface HeaderProps {
   onToggleSidebar?: () => void;
@@ -68,16 +69,7 @@ export const OfficerHeader: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
       {/* Right: Language, Notifications, Profile */}
       <div className="flex flex-shrink-0 items-center gap-3 ml-4">
         {/* Language selector - matches Farmer UI exactly */}
-        <button className="flex items-center gap-1.5 rounded-full border border-gray-200 px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-          </svg>
-          <span className="hidden sm:inline">English</span>
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d="M2 4l4 4 4-4"/>
-          </svg>
-        </button>
+        <LanguageSelector compact />
 
         {/* Notifications bell with badge */}
         <Link

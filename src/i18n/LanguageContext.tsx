@@ -4,8 +4,9 @@ import { createContext, useContext, useEffect, useMemo, useState, ReactNode } fr
 import type { Language, Translations } from "./types";
 import en from "./translations/en";
 import hi from "./translations/hi";
+import mr from "./translations/mr";
 
-const dictionaries: Record<Language, Translations> = { en, hi };
+const dictionaries: Record<Language, Translations> = { en, hi, mr };
 
 const STORAGE_KEY = "kisansetu-language";
 
@@ -22,7 +23,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY) as Language | null;
-    if (stored === "en" || stored === "hi") {
+    if (stored === "en" || stored === "hi" || stored === "mr") {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setLanguageState(stored);
     }

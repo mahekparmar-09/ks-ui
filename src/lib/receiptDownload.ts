@@ -1,10 +1,11 @@
 import type { PaymentHistoryItem } from "@/types/history";
 import type { FarmerProfileData } from "@/data/mockHistoryData";
+import type { Language } from "@/i18n/types";
 
 export function generateReceiptContent(
   payment: PaymentHistoryItem,
   profile?: FarmerProfileData,
-  language: "en" | "hi" = "en"
+  language: Language = "en"
 ): string {
   const farmerName = profile?.name || "Ramesh Kumar";
   const mobile = profile?.mobile || "+91 98765 43210";
@@ -50,27 +51,24 @@ Support Helpline  : 1800-180-1551 (Toll-Free)
 export function downloadPaymentReceipt(
   payment: PaymentHistoryItem,
   profile?: FarmerProfileData,
-  language: "en" | "hi" = "en"
+  language: Language = "en"
 ) {
   if (typeof window === "undefined") return;
 
   const content = generateReceiptContent(payment, profile, language);
-  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `KisanSetu-Receipt-${payment.transactionRef}.txt`;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  
+  import("jspdf").then(({ jsPDF }) => {
+    const doc = new jsPDF();
+    const splitText = doc.splitTextToSize(content, 180);
+    doc.text(splitText, 10, 10);
+    doc.save(`KisanSetu-Receipt-${payment.transactionRef}.pdf`);
+  });
 }
 
 export function printPaymentReceipt(
   payment: PaymentHistoryItem,
   profile?: FarmerProfileData,
-  language: "en" | "hi" = "en"
+  language: Language = "en"
 ) {
   if (typeof window === "undefined") return;
 

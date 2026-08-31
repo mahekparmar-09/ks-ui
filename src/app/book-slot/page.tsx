@@ -39,8 +39,13 @@ export default function BookSlotPage() {
     switch (step) {
       case "centre":
         return booking.centre !== null;
-      case "produce":
-        return booking.produce !== null && booking.quantity.trim() !== "" && !quantityError;
+      case "produce": {
+        const hasProduce = booking.produce !== null;
+        const hasQuantity = booking.quantity.trim() !== "" && !quantityError;
+        const isOther = booking.produce?.id === "other-crop" || booking.produce?.id === "other-vegetable";
+        const hasCustomName = isOther ? (booking.customProduceName?.trim().length ?? 0) > 0 : true;
+        return hasProduce && hasQuantity && hasCustomName;
+      }
       case "date":
         return booking.date !== null;
       case "time":
@@ -94,7 +99,11 @@ export default function BookSlotPage() {
   }
 
   function selectProduce(produce: ProduceItem) {
-    setBooking((b) => ({ ...b, produce }));
+    setBooking((b) => ({ ...b, produce, customProduceName: "" }));
+  }
+
+  function setCustomProduceName(name: string) {
+    setBooking((b) => ({ ...b, customProduceName: name }));
   }
 
   function setQuantity(quantity: string) {
@@ -152,10 +161,12 @@ export default function BookSlotPage() {
                 <ProduceSelector
                   centre={booking.centre}
                   selectedProduce={booking.produce}
+                  customProduceName={booking.customProduceName}
                   quantity={booking.quantity}
                   unit={booking.unit}
                   quantityError={quantityError}
                   onSelectProduce={selectProduce}
+                  onCustomProduceNameChange={setCustomProduceName}
                   onQuantityChange={setQuantity}
                   onUnitChange={setUnit}
                 />

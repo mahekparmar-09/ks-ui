@@ -13,13 +13,16 @@ export function formatCurrencyINR(amount: number): string {
   }).format(amount);
 }
 
-export function formatRelativeSeconds(seconds: number, language: "en" | "hi"): string {
-  if (seconds < 5) {
-    return language === "hi" ? "अभी-अभी" : "just now";
-  }
-  if (seconds < 60) {
-    return language === "hi" ? `${seconds} सेकंड` : `${seconds}s`;
-  }
+import type { Language } from "@/i18n/types";
+
+export function formatRelativeSeconds(seconds: number, language: Language): string {
   const mins = Math.floor(seconds / 60);
-  return language === "hi" ? `${mins} मिनट` : `${mins}m`;
+  if (mins <= 0) {
+    if (language === "hi") return "अभी-अभी";
+    if (language === "mr") return "आत्ताच";
+    return "just now";
+  }
+  if (language === "hi") return `${mins} मिनट पहले`;
+  if (language === "mr") return `${mins} मिनिटांपूर्वी`;
+  return `${mins} min ago`;
 }

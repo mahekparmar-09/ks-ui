@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import AppShell from "@/components/layout/AppShell";
 import { useLanguage } from "@/i18n/LanguageContext";
+import type { Language } from "@/i18n/types";
 import {
   MOCK_CURRENT_PROCUREMENT,
   MOCK_COMPLETED_PROCUREMENT,
@@ -71,7 +72,7 @@ function ProcurementDetailView({
   t,
 }: {
   procurement: ProcurementDetails;
-  language: "en" | "hi";
+  language: Language;
   t: ReturnType<typeof useLanguage>["t"];
 }) {
   const isRejected = p.status === "REJECTED";
@@ -282,7 +283,7 @@ function TimelineStep({
   isLast,
 }: {
   step: JourneyStep;
-  language: "en" | "hi";
+  language: Language;
   isLast: boolean;
 }) {
   const isCompleted = step.status === "completed";

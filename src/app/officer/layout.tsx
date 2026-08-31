@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { OfficerSidebar } from '../../components/officer/OfficerSidebar';
 import { OfficerHeader } from '../../components/officer/OfficerHeader';
 
@@ -10,6 +11,12 @@ export default function OfficerLayout({
   children: React.ReactNode;
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const pathname = usePathname();
+
+  // If on officer login page, render full standalone layout
+  if (pathname === '/officer/login') {
+    return <>{children}</>;
+  }
 
   return (
     <div className="flex min-h-screen bg-[#F2F4F0] text-[#17231D] antialiased">
@@ -27,3 +34,4 @@ export default function OfficerLayout({
     </div>
   );
 }
+

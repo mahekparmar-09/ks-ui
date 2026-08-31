@@ -15,6 +15,7 @@ export default function Navbar() {
   const navLinks = [
     { href: "#about-us", label: t.nav.aboutUs },
     { href: "#how-it-works", label: t.nav.howItWorks },
+    { href: "/officer/login", label: "Officer Portal" },
     { href: "/login", label: t.nav.help },
   ];
 

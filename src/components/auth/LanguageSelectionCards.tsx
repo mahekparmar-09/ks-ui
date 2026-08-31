@@ -23,6 +23,12 @@ export default function LanguageSelectionCards({
       script: "नमस्ते, किसानसेतु में आपका स्वागत है",
     },
     {
+      id: "mr",
+      primary: "मराठी",
+      secondary: "मराठीत वापरा (Use in Marathi)",
+      script: "नमस्कार, किसानसेतूमध्ये आपले स्वागत आहे",
+    },
+    {
       id: "en",
       primary: "English",
       secondary: "Use in English",

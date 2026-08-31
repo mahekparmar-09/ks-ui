@@ -40,13 +40,13 @@ export const OfficerSidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose
         />
       )}
 
-      {/* Sidebar - white background, ~280px wide, matches Farmer UI */}
+      {/* Sidebar - white background, 280px fixed width, sticky viewport height */}
       <aside
         className={`
-          fixed inset-y-0 left-0 z-50 flex w-[280px] flex-col bg-white
+          fixed inset-y-0 left-0 z-50 flex h-screen w-[280px] shrink-0 flex-col bg-white
           border-r border-gray-100
           transition-transform duration-300 ease-in-out
-          lg:static lg:translate-x-0 lg:z-auto
+          lg:sticky lg:top-0 lg:translate-x-0 lg:z-40
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
       >
@@ -146,7 +146,13 @@ export const OfficerSidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose
                 Cancel
               </button>
               <button
-                onClick={() => { setShowLogoutModal(false); }}
+                onClick={() => {
+                  if (typeof window !== 'undefined') {
+                    window.localStorage.removeItem('kisansetu-officer-auth');
+                  }
+                  setShowLogoutModal(false);
+                  window.location.href = '/officer/login';
+                }}
                 className="flex-1 rounded-2xl bg-[#176B3A] py-2.5 text-sm font-semibold text-white hover:bg-[#145E33]"
               >
                 Logout

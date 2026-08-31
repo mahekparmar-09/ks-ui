@@ -1,9 +1,10 @@
 import { CalendarCheck, MapPin, Clock, Ticket, ChevronRight, CheckCircle2, XCircle, Clock4 } from "lucide-react";
 import type { BookingHistoryItem } from "@/types/history";
+import type { Language } from "@/i18n/types";
 
 interface BookingHistoryCardProps {
   item: BookingHistoryItem;
-  language: "en" | "hi";
+  language: Language;
   onViewDetails: (item: BookingHistoryItem) => void;
 }
 

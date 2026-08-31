@@ -124,17 +124,12 @@ Please present this token at the centre.
 =================================
     `;
 
-    const blob = new Blob([receiptContent], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `KisanSetu_Token_${farmerToken}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    import("jspdf").then(({ jsPDF }) => {
+      const doc = new jsPDF();
+      const splitText = doc.splitTextToSize(receiptContent, 180);
+      doc.text(splitText, 10, 10);
+      doc.save(`KisanSetu_Token_${farmerToken}.pdf`);
+    });
   };
   return (
     <Card className="p-5 sm:p-7" as="section">

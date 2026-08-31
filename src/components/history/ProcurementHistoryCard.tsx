@@ -1,9 +1,10 @@
 import { CheckCircle2, Clock, MapPin, IndianRupee, Scale, ChevronRight } from "lucide-react";
 import type { ProcurementHistoryItem } from "@/types/history";
+import type { Language } from "@/i18n/types";
 
 interface ProcurementHistoryCardProps {
   item: ProcurementHistoryItem;
-  language: "en" | "hi";
+  language: Language;
   onViewDetails: (item: ProcurementHistoryItem) => void;
 }
 

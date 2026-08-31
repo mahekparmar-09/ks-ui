@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import AppShell from "@/components/layout/AppShell";
 import { useLanguage } from "@/i18n/LanguageContext";
+import type { Language } from "@/i18n/types";
 
 import HistoryFilters from "@/components/history/HistoryFilters";
 import BookingHistoryCard from "@/components/history/BookingHistoryCard";
@@ -168,7 +169,7 @@ function AIAssessmentCard({
   language,
 }: {
   item: AIAssessmentHistoryItem;
-  language: "en" | "hi";
+  language: Language;
 }) {
   const produceName = language === "hi" ? item.produceNameHi : item.produceNameEn;
   const isHighConf = item.confidencePercent >= 85;

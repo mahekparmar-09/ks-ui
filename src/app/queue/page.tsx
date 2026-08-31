@@ -16,6 +16,7 @@ import TurnApproachingBanner from "@/components/queue/TurnApproachingBanner";
 import TokenCalledBanner from "@/components/queue/TokenCalledBanner";
 import { CentreDelayCard, CentrePausedCard } from "@/components/queue/CentreStateCards";
 import { useLanguage } from "@/i18n/LanguageContext";
+import type { Language } from "@/i18n/types";
 import { useQueueSimulation } from "@/hooks/useQueueSimulation";
 import { INITIAL_QUEUE_DATA, CENTRE_DETAILS } from "@/data/mockQueueData";
 
@@ -98,7 +99,7 @@ export default function QueuePage() {
   );
 }
 
-function CentreDetailsSection({ t, language }: { t: ReturnType<typeof useLanguage>["t"]; language: "en" | "hi" }) {
+function CentreDetailsSection({ t, language }: { t: ReturnType<typeof useLanguage>["t"]; language: Language }) {
   return (
     <section className="rounded-2xl border border-black/5 bg-white p-5 shadow-sm sm:p-6">
       <h3 className="text-sm font-bold text-ks-text/70">{t.queuePage.centreDetails.heading}</h3>

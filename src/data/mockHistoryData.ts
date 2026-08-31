@@ -4,6 +4,7 @@ import type {
   PaymentHistoryItem,
   AIAssessmentHistoryItem,
 } from "@/types/history";
+import type { Language } from "@/i18n/types";
 
 export interface FarmerProfileData {
   name: string;
@@ -13,7 +14,7 @@ export interface FarmerProfileData {
   tehsil: string;
   district: string;
   state: string;
-  preferredLanguage: "en" | "hi";
+  preferredLanguage: Language;
   notifications: {
     bookingUpdates: boolean;
     queueUpdates: boolean;

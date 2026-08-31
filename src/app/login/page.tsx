@@ -145,6 +145,20 @@ export default function LoginPage() {
                 : "Secure, passwordless login using one-time password (OTP). Fast and protected."}
             </span>
           </div>
+
+          {/* Officer Portal Switcher */}
+          <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200/60 p-4 text-center">
+            <p className="text-xs font-semibold text-emerald-950 mb-1.5">
+              {language === "hi" ? "खरीद केंद्र अधिकारी / ऑपरेटर हैं?" : "Procurement Officer or Centre Operator?"}
+            </p>
+            <Link
+              href="/officer/login"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#176B3A] hover:underline"
+            >
+              <span>{language === "hi" ? "अधिकारी पोर्टल पर जाएं" : "Go to Officer / Operator Login"}</span>
+              <span>→</span>
+            </Link>
+          </div>
         </form>
       ) : (
         <div className="space-y-6">
